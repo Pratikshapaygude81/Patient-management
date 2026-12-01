@@ -87,7 +87,15 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    },
+    'postgres': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'patient_management',
+        'USER': 'postgres',
+        'PASSWORD': 'pratiksha8184',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    },
 }
 
 
