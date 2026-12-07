@@ -78,4 +78,8 @@ class ChangePasswordSerializer(serializers.Serializer):
         )
 
             return data
+class UserListSerializer(serializers.ModelSerializer):
 
+    class Meta:
+        model = CustomUser
+        fields = ['id', 'username', 'email', 'first_name', 'last_name']

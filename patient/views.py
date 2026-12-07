@@ -54,3 +54,19 @@ class ChangePasswordView(generics.GenericAPIView):
             {"message": "Password changed successfully"},
             status=status.HTTP_200_OK
         )
+
+from rest_framework import generics, mixins
+from rest_framework.permissions import IsAdminUser
+from .models import CustomUser
+from .serializer import UserListSerializer
+
+class UserListView(
+    mixins.ListModelMixin,
+    generics.GenericAPIView
+):
+    queryset = CustomUser.objects.all()
+    serializer_class = UserListSerializer
+    permission_classes = [IsAdminUser]
+
+    def get(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
